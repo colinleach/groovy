@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/CarsAssemble.groovy"
+    ],
+    "test": [
+      "src/test/groovy/CarsAssembleSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/CarsAssemble.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about conditionals and numbers by analyzing the production of an assembly line.",
+  "forked_from": [
+    "julia/cars-assemble",
+    "r/cars-assemble"
+  ]
+}

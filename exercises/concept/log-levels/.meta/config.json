@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/LogLevels.groovy"
+    ],
+    "test": [
+      "src/test/groovy/LogLevelsSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/LogLevels.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about strings in Groovy by processing log lines.",
+  "forked_from": [
+    "julia/log-levels",
+    "r/log-levels"
+  ]
+}

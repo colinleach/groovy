@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/AnnalynsInfiltration.groovy"
+    ],
+    "test": [
+      "src/test/groovy/AnnalynsInfiltrationSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/AnnalynsInfiltration.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about booleans by helping Annalyn rescue her friend.",
+  "forked_from": [
+    "julia/annalyns-infiltration",
+    "r/annalyns-infiltration"
+  ]
+}

@@ -896,6 +896,30 @@
         "concepts": [],
         "prerequisites": [],
         "status": "wip"
+      },
+      {
+        "slug": "annalyns-infiltration",
+        "name": "Annalyns Infiltration",
+        "uuid": "8dafb37b-8460-4340-a4ea-0ff7dd08c65c",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "cars-assemble",
+        "name": "Cars Assemble",
+        "uuid": "430bc0cb-de8f-4cf9-9c9e-231a41a44b03",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "log-levels",
+        "name": "Log Levels",
+        "uuid": "6069430a-d605-46a1-a2e9-fe4033cd112a",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
       }
     ]
   },
