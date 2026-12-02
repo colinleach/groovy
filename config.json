@@ -920,6 +920,46 @@
         "concepts": [],
         "prerequisites": [],
         "status": "wip"
+      },
+      {
+        "slug": "elyses-enchantments",
+        "name": "Elyses Enchantments",
+        "uuid": "59d8150d-b7e3-43fd-a607-332d00e77684",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "captains-log",
+        "name": "Captains Log",
+        "uuid": "f99ab766-dac6-4869-8fc4-24831527ae01",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "inventory-management",
+        "name": "Inventory Management",
+        "uuid": "0954c1c4-5a24-4e7d-b361-467ed6ea8fe2",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "currency-exchange",
+        "name": "Currency Exchange",
+        "uuid": "3436925e-7e24-4174-9512-449fc2ef3f2b",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "freelancer-rates",
+        "name": "Freelancer Rates",
+        "uuid": "dcd64630-7387-4a7e-9c25-9595d7370d6b",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "wip"
       }
     ]
   },

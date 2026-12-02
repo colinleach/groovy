@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/CurrencyExchange.groovy"
+    ],
+    "test": [
+      "src/test/groovy/CurrencyExchangeSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/CurrencyExchange.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about arithmetic by solving Chandler's currency exchange conundrums.",
+  "forked_from": [
+    "julia/currency-exchange"
+  ]
+}

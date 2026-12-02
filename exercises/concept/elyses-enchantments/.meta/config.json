@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/ElysesEnchantments.groovy"
+    ],
+    "test": [
+      "src/test/groovy/ElysesEnchantmentsSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/ElysesEnchantments.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Help Elyse with her enchantments and learn about lists in the process.",
+  "forked_from": [
+    "julia/elyses-enchantments",
+    "r/elyses-enchantments"
+  ]
+}

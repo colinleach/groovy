@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/InventoryManagement.groovy"
+    ],
+    "test": [
+      "src/test/groovy/InventoryManagementSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/InventoryManagement.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about maps by managing warehouse inventory.",
+  "forked_from": [
+    "julia/inventory-management"
+  ]
+}

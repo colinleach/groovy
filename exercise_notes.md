@@ -190,3 +190,165 @@ Groovy-specific traps:
   That belongs in a later concept.
 
 Possibly out of scope (listed in `design.md`): regular expressions (`=~`, `==~`, slashy strings `/.../`), multi-line strings (`'''` / `"""`), Unicode.
+
+## Exercises added in the second batch
+
+Five more exercises were added after the notes above were written:
+
+- `elyses-enchantments`
+- `captains-log`
+- `inventory-management`
+- `currency-exchange`
+- `freelancer-rates`
+
+Updated prerequisite table, as described in each `design.md`:
+
+| Exercise | Concept(s) taught | Prerequisites |
+|---|---|---|
+| `elyses-enchantments` | `lists` | `conditionals` |
+| `captains-log` | `randomness` | `lists`, `strings` |
+| `inventory-management` | `maps` | `lists`, `loops` (no exercise yet) |
+| `currency-exchange` | `arithmetic` | `basics` |
+| `freelancer-rates` | `numbers` | `basics` |
+
+**Decisions needed:**
+
+- **Numbers.**
+  `cars-assemble`, `currency-exchange` and `freelancer-rates` all teach number handling (BigDecimal literals, `/`, conversion to whole numbers, rounding).
+  One option is:
+  - `cars-assemble` teaches only `conditionals`;
+  - `freelancer-rates` teaches `numbers` (number types, BigDecimal, rounding);
+  - `currency-exchange` teaches `arithmetic` (`%`, `intdiv()`, `int` versus `long`) and needs `numbers` first.
+  The introductions will repeat each other unless this is settled.
+- **Loops.**
+  `inventory-management` needs `for (item in items)` and looping over map entries, but no exercise teaches loops yet.
+  Either its introduction covers loops, or a loops exercise comes first.
+- **Closures.**
+  None of the exemplars use closures (`each`, `collect`, `findAll`), but `captains-log`'s spec does: students reading the tests will see them.
+  A closures concept seems a natural next exercise.
+
+## `elyses-enchantments` (lists)
+
+Students must be able to:
+
+- read and assign by index;
+- append to a list (`<<` or `add()`);
+- insert at index 0 (`add(0, x)`);
+- remove by index (`removeAt()`) and at either end (`removeLast()`, `removeFirst()`);
+- get the size (`size()`).
+
+Every method except `getItem` and `checkSizeOfStack` must return the changed list.
+
+- **Positions start at 0.**
+  The Julia and R versions use 1-based positions, so every position in the tests was shifted down by one.
+  The instructions say lists start at 0, and that the bottom of the stack is the start of the list.
+- **`remove(int)` on a list of integers** removes by _index_ (Java's overload), which is a classic trap.
+  The hints point to `removeAt()`; the introduction should explain it.
+- **`pop()` and `push()` work on the front of the list, not the end.**
+  This changed in Groovy 2.5, and a lot of online material predates it.
+  Either explain this or steer students to `removeLast()`/`removeFirst()`, which the exemplar uses.
+  (`removeFirst`/`removeLast` are also Java 21 `SequencedCollection` methods.)
+- **Negative indices:** `list[-1]` is the last element.
+- **Returning the list after `removeAt()`.**
+  `removeAt()` returns the removed _element_, not the list, so the method has to return `stack` on a separate line.
+  `<<` returns the list, so `insertItemAtTop` can be a single expression.
+- **Mutability.**
+  Lists are mutable and passed by reference.
+  Whether to say more is your choice: the tests don't check for mutation.
+
+## `captains-log` (randomness)
+
+Students must be able to:
+
+- create a `java.util.Random` and use `nextInt(bound)`, `nextInt(origin, bound)` and `nextDouble()`;
+- shuffle a list without changing it (`shuffled()`);
+- take the first n elements (`take(n)`).
+
+- **Exclusive upper bounds.**
+  `nextInt(origin, bound)` excludes `bound`, so registry numbers need `nextInt(1000, 10000)`.
+- **Java 17+ methods.**
+  `nextInt(origin, bound)` and `nextDouble(origin, bound)` come from Java 17's `RandomGenerator`, which older tutorials don't mention.
+- **Task 4.**
+  The exemplar uses `random.nextInt(410000, 420001) / 10`, which gives an exact one-decimal `BigDecimal` thanks to Groovy's `/`.
+  Your Julia version used a floating-point range; this is the Groovy equivalent.
+  The introduction could set this up by reminding students that `/` gives a `BigDecimal`, without giving the trick away.
+- **`shuffle()` versus `shuffled()`.**
+  `shuffle()` mutates the list, `shuffled()` returns a copy.
+  Task 5 tests that the input list is unchanged, so this distinction matters.
+- **No equivalent of Julia's `rand(collection)`.**
+  Groovy has no built-in method to pick a random element, so students index with `nextInt(size())`.
+- **Planets as strings.**
+  `randomPlanet()` should return a one-letter `String`.
+  The tests call `toString()`, so a `char` also passes.
+- **Julia's optional task 5a was dropped,** because it was about Julia's iterable types.
+- **Tests.**
+  They check properties over 10 000 samples, like the Julia tests.
+  Five reruns of the full suite showed no false failures.
+
+## `inventory-management` (maps)
+
+Students must be able to:
+
+- create a map (`[:]`);
+- read and update with `map[key]`;
+- check for keys (`containsKey()`) or use `getOrDefault()`;
+- remove entries (`remove()`);
+- loop over a map's entries (`entry.key`, `entry.value`);
+- sort a map by key (`sort()`).
+
+- **Map literal keys are strings.**
+  In `[wood: 1]`, the key is the string `'wood'`.
+  The tests use this form throughout, so the introduction must explain it.
+  `[(variable): 1]` uses a variable's value as the key; that is worth a mention, though the exercise doesn't need it.
+- **Missing keys give `null`.**
+  `map['gold']` is `null` when the key is missing, and `null + 1` throws a `NullPointerException`.
+  This is why `containsKey()`/`getOrDefault()` are needed.
+  The Elvis operator (`map[k] ?: 0`) is a neat alternative but is listed as out of scope.
+- **Task 5's return value.**
+  It returns a list of two-element lists (`[['coal', 15], ...]`), standing in for Julia's pairs.
+  Maps and lists compare by content with `==`, so the tests don't depend on map order.
+- **`map.key` versus `map[key]`.**
+  `map.class` doesn't return the map's class, because it looks up the key `'class'`.
+  This is a known trap, best kept for a later concept.
+- **`removeItem` and mutation.**
+  The exemplar copies the map, so the input isn't mutated (Julia used `copy()`), but the tests don't check this.
+  The Julia note about mutation was dropped, because it relied on Julia's `!` naming convention.
+
+## `currency-exchange` (arithmetic)
+
+Students must be able to:
+
+- use `/`, `-` and `*`;
+- convert a decimal to a whole number (`as long`);
+- use `%` with decimals.
+
+- **Tasks 4 and 6 must return a whole-number type** (`Integer`, `Long` or `BigInteger`).
+  The tests check the type, as the Julia note asks.
+- **`int` overflow.**
+  One task 6 case expects `4017094016600`, which is too big for an `int`.
+  `as int` silently gives a wrong number rather than an error, so the introduction should mention the `int` and `long` ranges.
+  The exemplar uses `as long`.
+- **`%` works on `BigDecimal` in Groovy** (`10.1 % 10 == 0.1`, exactly).
+  This differs from Java, where `%` doesn't work on `BigDecimal` at all.
+- **`intdiv()` doesn't help on decimals.**
+  It works only on integer types, so it can't be used directly on `127.5`.
+- **The tests mix number types.**
+  Their data includes integers, `BigDecimal` literals and a `Long` (`10000000000`), and the exemplar works with all of them.
+
+## `freelancer-rates` (numbers)
+
+Students must be able to:
+
+- multiply;
+- round down (`Math.floor()` or `as int`);
+- round up (`Math.ceil()`);
+- use `intdiv()` and `%` on whole numbers.
+
+- **`Math.floor()` and `Math.ceil()` return a `double`**, even when given a `BigDecimal`.
+  The tests compare with `==`, and in Groovy `28.0d == 28` is `true`, so this is fine.
+- **BigDecimal makes this exercise exact.**
+  The JavaScript design's learning objective about `0.1 + 0.2` doesn't carry over: in Groovy, `0.1 + 0.2 == 0.3` is `true` (BigDecimal).
+  Writing `0.1d + 0.2d` shows the floating-point version.
+  This is a good point for the introduction, and it is in `design.md`.
+- **Test values.**
+  I added the instructions' examples (`20000, 89` and `89, 230, 0.42`) to the JavaScript tests.

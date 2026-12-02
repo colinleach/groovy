@@ -1,0 +1,24 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/CaptainsLog.groovy"
+    ],
+    "test": [
+      "src/test/groovy/CaptainsLogSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/CaptainsLog.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Help Mary with her role playing game by generating suitable random data.",
+  "forked_from": [
+    "julia/captains-log",
+    "r/captains-log"
+  ]
+}

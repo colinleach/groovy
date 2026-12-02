@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/FreelancerRates.groovy"
+    ],
+    "test": [
+      "src/test/groovy/FreelancerRatesSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/FreelancerRates.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn about numbers whilst helping a freelancer communicate with a project manager about day and month rates.",
+  "forked_from": [
+    "javascript/freelancer-rates"
+  ]
+}
