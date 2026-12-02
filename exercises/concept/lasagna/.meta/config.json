@@ -1,0 +1,25 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "src/main/groovy/Lasagna.groovy"
+    ],
+    "test": [
+      "src/test/groovy/LasagnaSpec.groovy"
+    ],
+    "exemplar": [
+      ".meta/src/reference/groovy/Lasagna.groovy"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Learn the basics of Groovy by following a lasagna recipe.",
+  "forked_from": [
+    "julia/lasagna",
+    "r/lasagna"
+  ],
+  "icon": "lasagna"
+}
