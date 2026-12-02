@@ -12,7 +12,6 @@ class AnnalynsInfiltrationSpec extends Specification {
         false         || true
     }
 
-    @Ignore
     def "2. Can spy if at least one character is awake"() {
         expect:
         new AnnalynsInfiltration().canSpy(knightIsAwake, archerIsAwake, prisonerIsAwake) == expected
@@ -29,7 +28,6 @@ class AnnalynsInfiltrationSpec extends Specification {
         true          | true          | true            || true
     }
 
-    @Ignore
     def "3. Can signal the prisoner if the archer is sleeping and the prisoner is awake"() {
         expect:
         new AnnalynsInfiltration().canSignalPrisoner(archerIsAwake, prisonerIsAwake) == expected
@@ -42,7 +40,6 @@ class AnnalynsInfiltrationSpec extends Specification {
         true          | true            || false
     }
 
-    @Ignore
     def "4. Can free the prisoner"() {
         expect:
         new AnnalynsInfiltration().canFreePrisoner(knightIsAwake, archerIsAwake, prisonerIsAwake, petDogIsPresent) == expected

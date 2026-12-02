@@ -7,7 +7,6 @@ class InventoryManagementSpec extends Specification {
         new InventoryManagement().createInventory(['wood', 'iron', 'iron', 'diamond', 'diamond']) == [wood: 1, iron: 2, diamond: 2]
     }
 
-    @Ignore
     def "2. Add items from a list to an existing map"() {
         expect:
         new InventoryManagement().addItems(inventory, items) == expected
@@ -20,7 +19,6 @@ class InventoryManagementSpec extends Specification {
         [:]                            | ['iron', 'iron', 'diamond'] || [iron: 2, diamond: 1]
     }
 
-    @Ignore
     def "3. Decrement items from the inventory"() {
         expect:
         new InventoryManagement().decrementItems(inventory, items) == expected
@@ -32,7 +30,6 @@ class InventoryManagementSpec extends Specification {
         [iron: 3, gold: 2]             | ['iron', 'wood', 'iron', 'diamond']                    || [iron: 1, gold: 2]
     }
 
-    @Ignore
     def "4. Remove an entry entirely from the inventory"() {
         expect:
         new InventoryManagement().removeItem(inventory, item) == expected
@@ -43,7 +40,6 @@ class InventoryManagementSpec extends Specification {
         [iron: 1, diamond: 2, gold: 1] | 'wood'    || [iron: 1, diamond: 2, gold: 1]
     }
 
-    @Ignore
     def "5. Return the entire content of the inventory"() {
         expect:
         new InventoryManagement().listInventory(inventory) == expected

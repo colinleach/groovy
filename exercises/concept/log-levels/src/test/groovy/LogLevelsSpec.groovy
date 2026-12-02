@@ -14,7 +14,6 @@ class LogLevelsSpec extends Specification {
         '[WARNING]:   \tTimezone not set  \r\n'  || 'Timezone not set'
     }
 
-    @Ignore
     def "2. Get log level from a log line"() {
         expect:
         new LogLevels().logLevel(logLine) == expected
@@ -26,7 +25,6 @@ class LogLevelsSpec extends Specification {
         '[INFO]: Timezone changed'     || 'info'
     }
 
-    @Ignore
     def "3. Reformat a log line"() {
         expect:
         new LogLevels().reformat(logLine) == expected

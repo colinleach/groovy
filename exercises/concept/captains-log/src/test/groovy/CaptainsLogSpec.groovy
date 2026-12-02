@@ -36,7 +36,6 @@ class CaptainsLogSpec extends Specification {
         planets.every { it in PLANETARY_CLASSES }
     }
 
-    @Ignore
     def "1. All valid planets are generated"() {
         when:
         def planets = (1..REPEATS).collect { captainsLog.randomPlanet().toString() }
@@ -45,7 +44,6 @@ class CaptainsLogSpec extends Specification {
         PLANETARY_CLASSES.every { it in planets }
     }
 
-    @Ignore
     def "2. Registry numbers have the correct format and range"() {
         when:
         def registryNumbers = (1..REPEATS).collect { captainsLog.randomShipRegistryNumber().toString() }
@@ -56,7 +54,6 @@ class CaptainsLogSpec extends Specification {
         registryNumbers.every { it[4..-1].isInteger() && (it[4..-1] as int) in 1000..9999 }
     }
 
-    @Ignore
     def "3. Stardates have the correct range and are uniformly distributed"() {
         when:
         def stardates = (1..REPEATS).collect { captainsLog.randomStardate() }
@@ -66,7 +63,6 @@ class CaptainsLogSpec extends Specification {
         isUniform(stardates)
     }
 
-    @Ignore
     def "4. Rounded stardates have the correct range and are uniformly distributed"() {
         when:
         def stardates = (1..REPEATS).collect { captainsLog.randomStardateV2() }
@@ -76,7 +72,6 @@ class CaptainsLogSpec extends Specification {
         isUniform(stardates)
     }
 
-    @Ignore
     def "4. Rounded stardates have one decimal place"() {
         when:
         def stardates = (1..REPEATS).collect { captainsLog.randomStardateV2() }
@@ -85,7 +80,6 @@ class CaptainsLogSpec extends Specification {
         stardates.every { Math.abs(it * 10 - Math.round(it * 10)) < 1e-6 }
     }
 
-    @Ignore
     def "5. Picked starships are a random selection from the input list"() {
         given:
         def starships = (1..100).collect { captainsLog.randomShipRegistryNumber().toString() }.unique()

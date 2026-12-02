@@ -18,7 +18,6 @@ class CarsAssembleSpec extends Specification {
         10    || 0.77
     }
 
-    @Ignore
     def "2. Production rate per hour"() {
         expect:
         Math.abs(new CarsAssemble().productionRatePerHour(speed) - expected) < TOLERANCE
@@ -33,7 +32,6 @@ class CarsAssembleSpec extends Specification {
         10    || 1701.7
     }
 
-    @Ignore
     def "3. Working items per minute"() {
         when:
         def result = new CarsAssemble().workingItemsPerMinute(speed)

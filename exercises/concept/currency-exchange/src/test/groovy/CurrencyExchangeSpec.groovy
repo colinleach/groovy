@@ -16,7 +16,6 @@ class CurrencyExchangeSpec extends Specification {
         700000 | 10.0         || 70000
     }
 
-    @Ignore
     def "2. Calculate currency left after an exchange"() {
         expect:
         Math.abs(new CurrencyExchange().getChange(budget, exchangingValue) - expected) < 0.1
@@ -28,7 +27,6 @@ class CurrencyExchangeSpec extends Specification {
         15000  | 1380            || 13620
     }
 
-    @Ignore
     def "3. Calculate value of bills"() {
         expect:
         new CurrencyExchange().getValueOfBills(denomination, numberOfBills) == expected
@@ -40,7 +38,6 @@ class CurrencyExchangeSpec extends Specification {
         200          | 200           || 40000
     }
 
-    @Ignore
     def "4. Calculate number of bills"() {
         when:
         def result = new CurrencyExchange().getNumberOfBills(amount, denomination)
@@ -56,7 +53,6 @@ class CurrencyExchangeSpec extends Specification {
         127.5  | 5            || 25
     }
 
-    @Ignore
     def "5. Calculate leftover after exchanging into bills"() {
         expect:
         Math.abs(new CurrencyExchange().getLeftoverOfBills(amount, denomination) - expected) < 1e-8
@@ -68,7 +64,6 @@ class CurrencyExchangeSpec extends Specification {
         3.14     | 2            || 1.14
     }
 
-    @Ignore
     def "6. Calculate value after exchange"() {
         when:
         def result = new CurrencyExchange().exchangeableValue(budget, exchangeRate, spread, denomination)

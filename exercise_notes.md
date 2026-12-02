@@ -40,6 +40,49 @@ For each exercise, the notes list:
   The introductions could link to the same pages.
 - **Exercism note blocks** use `~~~~exercism/note` fences, as in `log-levels/.docs/instructions.md`.
 
+## The online test runner and `@Stepwise`
+
+Concept exercise specs no longer have `@Ignore` lines, so every test runs.
+The online test runner ([`exercism/groovy-test-runner`][runner], checked out at `../groovy-test-runner/`) still treats every exercise as a practice exercise.
+
+In `bin/run.sh`, before running the tests, it makes two `sed` edits to the spec:
+
+- It removes `@Ignore`.
+  This is harmless for concept exercises, which have none.
+- It inserts `@Stepwise` before the line starting with `class`.
+  With `@Stepwise`, Spock runs the test methods in order and **skips every one after the first failure**.
+
+Effects on concept exercises:
+
+- **Online, students see only their first failing task.**
+  All the rows of that task's `where:` table run, but later tasks are skipped.
+  A student who has solved tasks 1, 3 and 4 but not 2 sees nothing about tasks 3 and 4.
+  This rather undoes the point of removing `@Ignore`.
+- **Local and online runs differ.**
+  `./gradlew test` in a downloaded exercise has no `@Stepwise`, so all tests run and report.
+- **Results are not per task.**
+  The runner writes a version 1 `results.json`: just `pass`/`fail` plus the sanitized Maven output.
+  Exercism shows concept exercises task by task, which needs per-test results (version 2) with a `task_id` for each test (version 3).
+  At present the website can only show students one block of Maven output.
+
+Possible changes in the runner, for discussion with the maintainers:
+
+1. **Skip the `@Stepwise` insertion for concept exercises.**
+   The runner already reads `.meta/config.json` to find the test file.
+   A concept exercise lists `exemplar` under `files`, where a practice exercise lists `example`, so the runner could tell them apart without another config field.
+   This is the smallest change.
+2. **Write version 2 or 3 results.**
+   This means parsing Surefire's XML reports (`target/surefire-reports/*.xml`) into one entry per test.
+   For version 3, the task number could come from the leading `N.` in each test name, which all the concept specs already use (`"1. Retrieve a card from a stack"`).
+   Data-driven tests report one entry per `where:` row.
+3. **Drop `@Stepwise` for all exercises.**
+   This would change behavior for practice exercises too, so it needs agreement.
+   The comment `TODO: figure out a nicer way to order the tests` suggests `@Stepwise` was only ever a way to keep test order.
+
+Until the runner changes, the introductions and instructions shouldn't promise students that they will see results for every task online.
+
+[runner]: https://github.com/exercism/groovy-test-runner
+
 ## `lasagna` (basics)
 
 Students must be able to:

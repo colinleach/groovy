@@ -13,7 +13,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [9, 8, 7] | 2        || 7
     }
 
-    @Ignore
     def "2. Exchange a card in the stack"() {
         expect:
         new ElysesEnchantments().setItem(stack, position, replacementCard) == expected
@@ -25,7 +24,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [7, 7, 6] | 2        | 7               || [7, 7, 7]
     }
 
-    @Ignore
     def "3. Insert a card at the top of the stack"() {
         expect:
         new ElysesEnchantments().insertItemAtTop(stack, newCard) == expected
@@ -38,7 +36,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [1, 5, 9] | 8       || [1, 5, 9, 8]
     }
 
-    @Ignore
     def "4. Remove a card from the stack"() {
         expect:
         new ElysesEnchantments().removeItem(stack, position) == expected
@@ -50,7 +47,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [1, 2, 3, 4] | 1        || [1, 3, 4]
     }
 
-    @Ignore
     def "5. Remove the top card from the stack"() {
         expect:
         new ElysesEnchantments().removeItemFromTop(stack) == expected
@@ -61,7 +57,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [1, 2, 3] || [1, 2]
     }
 
-    @Ignore
     def "6. Insert a card at the bottom of the stack"() {
         expect:
         new ElysesEnchantments().insertItemAtBottom(stack, newCard) == expected
@@ -74,7 +69,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [9, 5, 1] | 8       || [8, 9, 5, 1]
     }
 
-    @Ignore
     def "7. Remove a card from the bottom of the stack"() {
         expect:
         new ElysesEnchantments().removeItemAtBottom(stack) == expected
@@ -85,7 +79,6 @@ class ElysesEnchantmentsSpec extends Specification {
         [1, 2, 3] || [2, 3]
     }
 
-    @Ignore
     def "8. Check the size of the stack"() {
         expect:
         new ElysesEnchantments().checkSizeOfStack(stack, stackSize) == expected

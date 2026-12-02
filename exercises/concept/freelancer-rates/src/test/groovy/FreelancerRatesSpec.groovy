@@ -17,7 +17,6 @@ class FreelancerRatesSpec extends Specification {
         97.654321   || 781.234568
     }
 
-    @Ignore
     def "2. Calculate the number of workdays given a fixed budget"() {
         expect:
         new FreelancerRates().daysInBudget(budget, ratePerHour) == expected
@@ -30,7 +29,6 @@ class FreelancerRatesSpec extends Specification {
         20000  | 89          || 28
     }
 
-    @Ignore
     def "3. Calculate the discounted rate for large projects"() {
         expect:
         new FreelancerRates().priceWithMonthlyDiscount(ratePerHour, numDays, discount) == expected

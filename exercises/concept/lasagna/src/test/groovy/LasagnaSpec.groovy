@@ -7,7 +7,6 @@ class LasagnaSpec extends Specification {
         new Lasagna().expectedMinutesInOven() == 60
     }
 
-    @Ignore
     def "2. Remaining minutes in the oven"() {
         expect:
         new Lasagna().remainingMinutesInOven(minutesInOven) == expected
@@ -19,7 +18,6 @@ class LasagnaSpec extends Specification {
         60            || 0
     }
 
-    @Ignore
     def "3. Preparation time in minutes"() {
         expect:
         new Lasagna().preparationTimeInMinutes(layers) == expected
@@ -30,7 +28,6 @@ class LasagnaSpec extends Specification {
         4      || 8
     }
 
-    @Ignore
     def "4. Total time in minutes"() {
         expect:
         new Lasagna().totalTimeInMinutes(layers, minutesInOven) == expected
