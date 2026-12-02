@@ -1018,6 +1018,71 @@
       "uuid": "5009f3c6-ee5c-452e-ab7a-a95e9f0f0d17",
       "slug": "basics",
       "name": "Basics"
+    },
+    {
+      "uuid": "50c64a85-0940-472f-98af-821e8ad89017",
+      "slug": "booleans",
+      "name": "Booleans"
+    },
+    {
+      "uuid": "5b704d33-d2a0-4372-8d75-6e82cb5f7bf2",
+      "slug": "numbers",
+      "name": "Numbers"
+    },
+    {
+      "uuid": "0cd51606-deb7-4ed0-a09f-c055e0804392",
+      "slug": "conditionals",
+      "name": "Conditionals"
+    },
+    {
+      "uuid": "aad00eb6-214f-40ac-a1b9-ce26d0522a4e",
+      "slug": "strings",
+      "name": "Strings"
+    },
+    {
+      "uuid": "e6f83a1e-89d1-43b9-b51b-6c5d0b48c928",
+      "slug": "lists",
+      "name": "Lists"
+    },
+    {
+      "uuid": "f869aca3-e0cd-4539-9521-1217bdb74eef",
+      "slug": "maps",
+      "name": "Maps"
+    },
+    {
+      "uuid": "d91f7eb9-9b30-47c0-9b4d-a255d83fdca8",
+      "slug": "ranges",
+      "name": "Ranges"
+    },
+    {
+      "uuid": "100d611e-b02b-4578-b20f-7427f23d423b",
+      "slug": "randomness",
+      "name": "Randomness"
+    },
+    {
+      "uuid": "e7306028-92be-47e8-b255-bfc0da30c244",
+      "slug": "closures",
+      "name": "Closures"
+    },
+    {
+      "uuid": "0006cdcc-a03e-49a3-9c68-b9625bffda33",
+      "slug": "classes",
+      "name": "Classes"
+    },
+    {
+      "uuid": "58b4d044-8e44-4b69-b8f6-c0388d4f302e",
+      "slug": "bitwise-operations",
+      "name": "Bitwise Operations"
+    },
+    {
+      "uuid": "1ecf3117-83cf-4203-aa4b-8d8a4261e104",
+      "slug": "dates-times",
+      "name": "Dates Times"
+    },
+    {
+      "uuid": "d4f35bd4-c63b-482f-a64a-dc8bcb39260b",
+      "slug": "regular-expressions",
+      "name": "Regular Expressions"
     }
   ]
 }
